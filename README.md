@@ -2,7 +2,7 @@
 
 Creator: Ecem Bozkurt.
 
-This revised copy replaces all 30 Untitled placeholders with distinct descriptive working titles based on visual review. These are newly assigned titles, not recovered original artwork names. The original filenames and IDs are preserved. See TITLES.md for the complete mapping.
+This revision applies three screenshot-verified original titles and Cuba from the artist’s website. Keys is inferred from the original Etsy URL. See TITLES.md for all seven recovered names, their image matches, and verification status. Previously invented titles have been removed; 25 titles remain to be confirmed.
 
 The homepage introduction and artist bio have been updated. Inquiry links now use the public contact address ecemartworks@gmail.com. The gallery and Room I both read the same data/artworks.json inventory.
 

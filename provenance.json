@@ -2,7 +2,8 @@
   "creator": "Ecem Bozkurt",
   "created": "2027-01-01T04:36:20.386804+00:00",
   "project_id": "c17ad2a2-13d5-4bd2-b426-44a50487f865",
-  "provenance": "Original artwork and human creative direction by Ecem Bozkurt; portfolio text, descriptive titles, and website changes developed with AI assistance. Raw prompts are not included.",
+  "provenance": "Original artwork and human creative direction by Ecem Bozkurt; portfolio implementation developed with AI assistance. Original artwork titles recovered from user-supplied screenshot and public artist website; no raw prompts included.",
   "source": "Saved ecem_artworks_room1.zip; no live website changes.",
-  "title_policy": "All 30 new titles are descriptive working titles based on visual review, not recovered original titles."
+  "title_policy": "Use verified original titles; Keys is explicitly marked as inferred from the original listing URL. Unverified titles are marked Title to confirm. No newly invented painting titles.",
+  "modified": "2027-01-01T04:50:39.513060+00:00"
 }
