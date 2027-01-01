@@ -6,6 +6,11 @@ let works = [], shown = [], current = 0;
 
 // Unconfirmed titles are left off the page until the real one is in artworks.json.
 const title = a => /^(title to confirm|untitled)?$/i.test((a.title || '').trim()) ? '' : a.title.trim();
+// Title and credit together, e.g. "4 Men, reproduction" or "After Caravaggio".
+const label = a => {
+  const t = title(a), c = a.credit || '';
+  return t && c ? t + ', ' + c[0].toLowerCase() + c.slice(1) : t || c;
+};
 const details = a => [a.year, a.medium, a.dimensions].filter(Boolean).join(', ');
 
 function card(a, className) {
@@ -24,7 +29,7 @@ function card(a, className) {
   img.src = a.thumb || a.image;
   const caption = document.createElement('span');
   caption.className = 'work-caption';
-  caption.textContent = [title(a), a.credit, a.year].filter(Boolean).join(', ');
+  caption.textContent = [label(a), a.year].filter(Boolean).join(', ');
   b.append(img, caption);
   b.onclick = () => open(a);
   return b;
@@ -42,14 +47,14 @@ function show(i) {
   img.src = a.image;
   img.alt = a.alt || name || 'Painting by Ecem Bozkurt';
   const strong = document.createElement('strong'), span = document.createElement('span');
-  strong.textContent = [name, a.credit].filter(Boolean).join(', ') || a.category;
+  strong.textContent = label(a) || a.category;
   const status = !a.status || a.status === 'On inquiry' ? 'Price and availability on request' : a.status;
   span.textContent = [details(a), status].filter(Boolean).join('. ');
   $('viewer-caption').replaceChildren(strong, span);
   const link = $('viewer-link');
   const page = new URL('index.html#work/' + a.id, location.href).href;
   link.textContent = a.etsy_url ? 'View on Etsy' : 'Ask about this painting';
-  link.href = a.etsy_url || `mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry about ' + (name || (a.credit ? 'the painting ' + a.credit.replace(/^After/, 'after') : 'a painting')))}&body=${encodeURIComponent('\n\nPainting: ' + page)}`;
+  link.href = a.etsy_url || `mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry about ' + (label(a) || 'a painting'))}&body=${encodeURIComponent('\n\nPainting: ' + page)}`;
   link.target = a.etsy_url ? '_blank' : '';
   link.rel = 'noopener';
   history.replaceState(null, '', '#work/' + a.id);

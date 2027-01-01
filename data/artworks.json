@@ -55,7 +55,9 @@
     "original_filename": "DSC_0129 (1).png",
     "title_source": "Inferred from the original Etsy listing URL linked on ecemartworks.com/product-page/acrylic-painting; listing content not accessible.",
     "title_status": "inferred_from_original_listing_url",
-    "details_source": "ecemartworks.com/product-page/acrylic-painting"
+    "details_source": "ecemartworks.com/product-page/acrylic-painting",
+    "credit": "Reproduction",
+    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
   },
   {
     "id": "img-7025",
@@ -94,7 +96,9 @@
     "etsy_url": "",
     "original_filename": "IMG_6070.JPG",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
-    "title_status": "unverified"
+    "title_status": "unverified",
+    "credit": "Reproduction",
+    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
   },
   {
     "id": "img-7021",
@@ -151,7 +155,9 @@
     "etsy_url": "",
     "original_filename": "2020-07-02 17.12.50.jpg",
     "title_source": "Original title visible in user-provided Etsy screenshot.",
-    "title_status": "verified_original"
+    "title_status": "verified_original",
+    "credit": "Reproduction",
+    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
   },
   {
     "id": "dsc-0220-edited",
@@ -190,7 +196,9 @@
     "etsy_url": "",
     "original_filename": "DSC_0198.JPG",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
-    "title_status": "unverified"
+    "title_status": "unverified",
+    "credit": "Reproduction",
+    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
   },
   {
     "id": "dsc-0132",
