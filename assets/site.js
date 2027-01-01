@@ -38,7 +38,7 @@ function card(a) {
   b.type = 'button';
   b.className = 'art-card';
   b.innerHTML = `<div class="art-frame"><img loading="lazy" src="${esc(a.thumb || a.image)}" alt="${esc(alt(a))}"></div>
-    <div class="art-info"><div>${title(a) ? `<h4>${esc(title(a))}</h4>` : ''}<p>${esc([a.medium, a.year].filter(Boolean).join(' · ') || a.category)}</p>
+    <div class="art-info"><div>${title(a) ? `<h4>${esc(title(a))}</h4>` : ''}<p>${esc([a.category, a.year].filter(Boolean).join(' · '))}</p>${a.medium ? `<p>${esc(a.medium)}</p>` : ''}
     ${a.credit ? `<p>${esc(a.credit)}</p>` : ''}${unavailable(a) ? `<p class="work-status">${esc(a.status)}</p>` : ''}</div><span class="arrow" aria-hidden="true">↗</span></div>`;
   b.onclick = () => openArt(a);
   return b;
