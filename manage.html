@@ -40,7 +40,7 @@
     <h2>Videos</h2>
     <ul id="videos" class="videos"></ul>
     <h2>Paintings</h2>
-    <p class="hint">Select a painting to change it. They are in the same order as on the page.</p>
+    <p class="hint">Select a painting to change it.</p>
     <ul id="paintings" class="paintings"></ul>
   </section>
 
@@ -59,8 +59,8 @@
     </div>
     <div class="fields">
       <label>Title <input name="title"><span class="hint">Leave empty if it has none.</span></label>
-      <label>Group <select name="category">
-        <option>Figures &amp; Portraits</option><option>Everyday Impressions</option><option>Landscapes &amp; Nature</option><option>Animals &amp; Studies</option></select></label>
+      <label>Collection <select name="category">
+        <option>Figures &amp; Portraits</option><option>Animals</option><option>Landscapes &amp; Nature</option><option>Los Angeles</option><option>Everyday Impressions</option></select></label>
       <div class="pair">
         <label>Year <input name="year" inputmode="numeric"></label>
         <label>Price <input name="price" inputmode="decimal" placeholder="$250"></label>
@@ -72,7 +72,7 @@
       <label>Etsy link <input name="etsy_url" type="url" placeholder="https://www.etsy.com/listing/…"></label>
       <label>Credit <input name="credit" placeholder="After Caravaggio"><span class="hint">Only for a painting based on another artist’s work.</span></label>
       <label>What the picture shows <input name="alt" placeholder="A black cat walking across a wooden floor"><span class="hint">Read aloud to visitors who can’t see it.</span></label>
-      <label>Place on the page <select name="place"><option value="">Keep its place</option><option value="first">First</option><option value="last">Last</option></select></label>
+      <label>Place in its collection <select name="place"><option value="">Keep its place</option><option value="first">First</option><option value="last">Last</option></select></label>
     </div>
     <div class="row"><button class="primary" data-save>Save to my page</button> <button type="button" data-back>Cancel</button></div>
     <div id="remove-box" class="remove"><button type="button" class="link danger" id="remove">Remove this painting from the page</button>
