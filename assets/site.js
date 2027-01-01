@@ -11,6 +11,7 @@ const label = a => {
   const t = title(a), c = a.credit || '';
   return t && c ? t + ', ' + c[0].toLowerCase() + c.slice(1) : t || c;
 };
+const sold = a => /^sold$/i.test(a.status || '');
 const details = a => [a.year, a.medium, a.dimensions].filter(Boolean).join(', ');
 
 function card(a, className) {
@@ -29,7 +30,7 @@ function card(a, className) {
   img.src = a.thumb || a.image;
   const caption = document.createElement('span');
   caption.className = 'work-caption';
-  caption.textContent = [label(a), a.year].filter(Boolean).join(', ');
+  caption.textContent = [[label(a), a.year].filter(Boolean).join(', '), sold(a) && 'Sold'].filter(Boolean).join('. ');
   b.append(img, caption);
   b.onclick = () => open(a);
   return b;
@@ -55,6 +56,7 @@ function show(i) {
   const page = new URL('index.html#work/' + a.id, location.href).href;
   link.textContent = a.etsy_url ? 'View on Etsy' : 'Ask about this painting';
   link.href = a.etsy_url || `mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry about ' + (label(a) || 'a painting'))}&body=${encodeURIComponent('\n\nPainting: ' + page)}`;
+  link.hidden = sold(a);
   link.target = a.etsy_url ? '_blank' : '';
   link.rel = 'noopener';
   history.replaceState(null, '', '#work/' + a.id);
