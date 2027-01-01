@@ -32,3 +32,4 @@
 @media(max-width:560px){.room-doors,.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.door-wall{height:190px;padding:16px;border-bottom-width:18px}.art-frame{height:200px;padding:12px}.art-info .arrow{display:none}.collection-head h3{font-size:32px}.collection+.collection{margin-top:60px}.section-top h2,.videos h2{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.door-wall img{transition:none}}
 @media(max-width:560px){.door:last-child:nth-child(odd){grid-column:1/-1}}
+.filters:has(+.materials){margin-bottom:0}.materials{margin-top:14px}.materials button{border-color:transparent;border-bottom-color:var(--line)}.none{color:var(--muted)}

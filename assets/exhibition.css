@@ -12,3 +12,4 @@
 .preview-wall img{width:auto;max-width:100%}
 .placard{line-height:1.7}
 @media(max-width:560px){.exhibition .hanging{max-width:84%}.exhibition .frame{padding:8px}.exhibition .frame img{max-height:300px}.placard{font-size:12px}.wall-art{min-height:440px}.lights i:nth-child(odd){display:none}.wall-controls{gap:12px}.room-nav{gap:4px 20px}}
+.exhibition .wall-art{padding-bottom:125px}

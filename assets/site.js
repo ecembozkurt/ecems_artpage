@@ -38,19 +38,24 @@ function card(a) {
   b.type = 'button';
   b.className = 'art-card';
   b.innerHTML = `<div class="art-frame"><img loading="lazy" src="${esc(a.thumb || a.image)}" alt="${esc(alt(a))}"></div>
-    <div class="art-info"><div>${title(a) ? `<h4>${esc(title(a))}</h4>` : ''}<p>${esc([a.category, a.year].filter(Boolean).join(' · '))}</p>
+    <div class="art-info"><div>${title(a) ? `<h4>${esc(title(a))}</h4>` : ''}<p>${esc([a.medium, a.year].filter(Boolean).join(' · ') || a.category)}</p>
     ${a.credit ? `<p>${esc(a.credit)}</p>` : ''}${unavailable(a) ? `<p class="work-status">${esc(a.status)}</p>` : ''}</div><span class="arrow" aria-hidden="true">↗</span></div>`;
   b.onclick = () => openArt(a);
   return b;
 }
 
-function renderGallery(group) {
-  gallery.replaceChildren(...ROOMS.filter(r => (group === 'All' || r.name === group) && inRoom(r).length).map(r => {
+let group = 'All', material = '';
+function renderGallery() {
+  // "Acrylic and oil on canvas" counts as acrylic.
+  const pick = r => inRoom(r).filter(a => (a.medium || '').toLowerCase().includes(material.toLowerCase()));
+  const rooms = ROOMS.filter(r => (group === 'All' || r.name === group) && pick(r).length);
+  if (!rooms.length) { gallery.innerHTML = '<p class="none">No works here in this material.</p>'; return; }
+  gallery.replaceChildren(...rooms.map(r => {
     const box = document.createElement('section'), grid = document.createElement('div');
     box.className = 'collection';
     box.innerHTML = `<div class="collection-head"><h3>${esc(r.name)}</h3><a href="${roomUrl(r)}">Enter room ${r.number} ↗</a></div>`;
     grid.className = 'gallery';
-    grid.append(...inRoom(r).map(card));
+    grid.append(...pick(r).map(card));
     box.append(grid);
     return box;
   }));
@@ -91,7 +96,7 @@ function renderWall() {
     b.type = 'button';
     b.className = 'hanging';
     b.innerHTML = `<span class="frame"><img src="${esc(a.thumb || a.image)}" alt="${esc(alt(a))}"></span>
-      <span class="placard">${[two(wall * n + i + 1), esc(title(a))].filter(Boolean).join(' / ')}${unavailable(a) ? `<br><span class="work-status">${esc(a.status)}</span>` : ''}</span>`;
+      <span class="placard">${[two(wall * n + i + 1), esc(title(a))].filter(Boolean).join(' / ')}${a.medium ? '<br>' + esc(a.medium) : ''}${unavailable(a) ? `<br><span class="work-status">${esc(a.status)}</span>` : ''}</span>`;
     b.onclick = () => openArt(a);
     return b;
   }));
@@ -125,10 +130,10 @@ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close();
 dialog.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
 window.addEventListener('hashchange', openFromHash);
 
-const filters = document.querySelectorAll('[data-filter]');
-filters.forEach(b => b.onclick = () => {
-  filters.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
-  renderGallery(b.dataset.filter);
+document.querySelectorAll('[data-filter], [data-material]').forEach(b => b.onclick = () => {
+  b.parentElement.querySelectorAll('button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+  if ('filter' in b.dataset) group = b.dataset.filter; else material = b.dataset.material;
+  renderGallery();
 });
 if (wallArt) {
   $('prev').onclick = () => { wall--; renderWall(); };
@@ -178,7 +183,7 @@ fetch('data/artworks.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw Error('artworks.json: ' + r.status); return r.json(); })
   .then(all => {
     works = all.filter(a => !a.detail_of);
-    if (gallery) { renderDoors(); renderGallery('All'); }
+    if (gallery) { renderDoors(); renderGallery(); }
     if (wallArt) renderRoom();
     openFromHash();
   })
