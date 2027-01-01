@@ -418,5 +418,17 @@
     "original_filename": "littlebottle001.png",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
     "title_status": "unverified"
-  }
+  },
+  {
+  "id": "la-descarga",
+  "title": "La Descarga",
+  "category": "Figures & Portraits",
+  "image": "assets/img/la-descarga.jpg",
+  "year": "2026",
+  "medium": "",
+  "dimensions": "",
+  "status": "On inquiry",
+  "etsy_url": "",
+  "original_filename": "la-descarga.jpg"
+}
 ]
