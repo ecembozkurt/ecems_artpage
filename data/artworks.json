@@ -27,13 +27,15 @@
     "height": 1212,
     "alt": "An old man in a red robe writing at a desk, facing a skull resting on an open book",
     "year": "",
-    "medium": "",
+    "medium": "Acrylic and oil on canvas",
     "dimensions": "",
     "status": "On inquiry",
     "etsy_url": "",
     "original_filename": "DSC_0207.JPG",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
-    "title_status": "unverified"
+    "title_status": "unverified",
+    "credit": "After Caravaggio",
+    "details_source": "ecemartworks.com/product-page/acrylic-and-oil-painting (\"Reproduction of Caravaggio's famous painting\")"
   },
   {
     "id": "dsc-0129-1",
@@ -46,13 +48,14 @@
     "height": 1554,
     "alt": "Two hands playing piano keys, seen from above",
     "year": "",
-    "medium": "",
+    "medium": "Acrylic on canvas",
     "dimensions": "",
     "status": "On inquiry",
     "etsy_url": "",
     "original_filename": "DSC_0129 (1).png",
     "title_source": "Inferred from the original Etsy listing URL linked on ecemartworks.com/product-page/acrylic-painting; listing content not accessible.",
-    "title_status": "inferred_from_original_listing_url"
+    "title_status": "inferred_from_original_listing_url",
+    "details_source": "ecemartworks.com/product-page/acrylic-painting"
   },
   {
     "id": "img-7025",
@@ -161,13 +164,14 @@
     "height": 1181,
     "alt": "Three Cuban musicians in white with straw hats, two playing guitars, in front of a blue doorway",
     "year": "",
-    "medium": "",
+    "medium": "Acrylic on canvas",
     "dimensions": "",
     "status": "On inquiry",
     "etsy_url": "",
     "original_filename": "DSC_0220_edited.png",
     "title_source": "Original title and musicians subject confirmed on ecemartworks.com/product-page/acrylic-painting-cuba.",
-    "title_status": "verified_original"
+    "title_status": "verified_original",
+    "details_source": "ecemartworks.com/product-page/acrylic-painting-cuba"
   },
   {
     "id": "dsc-0198",
