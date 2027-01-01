@@ -6,9 +6,15 @@ This revision applies three screenshot-verified original titles and Cuba from th
 
 The homepage introduction and artist bio have been updated. Inquiry links now use the public contact address ecemartworks@gmail.com. The gallery and the exhibition (room-one.html) both read the same data/artworks.json inventory.
 
-## Add or edit a painting
+## Add or change paintings and videos
 
-Edit data/artworks.json. Only `id`, `title`, `category` and `image` are needed for a new entry. `year`, `medium`, `dimensions`, `price` and `etsy_url` appear on the site as soon as they are filled in. Use `credit` for a painting based on another artist's work, for example `After Caravaggio`. Set `status` to `Sold` or `No longer available` to show that under a painting and hide its inquiry button. While a title is `Title to confirm`, the site shows the painting without a title.
+Open https://ecembozkurt.github.io/ecems_artpage/manage.html and connect the device once with a GitHub key (the page explains how). Then add a photo, drag the four dots to the corners of the painting, fill in what you know and press Save. The site updates in about two minutes. Every save is a commit, so any change can be undone.
+
+The key must be a fine-grained personal access token for this repository only, with Contents set to read and write. It is stored in that browser and is never part of this repository.
+
+## Edit the data by hand
+
+Edit data/artworks.json. Only `id`, `title`, `category` and `image` are needed for a new entry. `year`, `medium`, `dimensions`, `price` and `etsy_url` appear on the site as soon as they are filled in. Use `credit` for a painting based on another artist's work, for example `After Caravaggio`. Videos are in data/videos.json. Set `status` to `Sold`, `No longer available` or `Not for sale` to show that under a painting and hide its inquiry button. While a title is `Title to confirm`, the site shows the painting without a title.
 
 `image` is the large view and `thumb` the smaller gallery copy. Both are cropped and straightened so that only the painting shows; colors are not changed. The photo they came from is kept and named in `original_image`. An entry with `detail_of` is a close-up of another painting and is left out of the gallery.
 

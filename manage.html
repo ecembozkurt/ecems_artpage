@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; media-src 'self' blob:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<title>Edit my art page</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manage.css">
+<script src="assets/manage.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Edit my art page</h1>
+  <p><a href="index.html" target="_blank" rel="noopener">View the page</a> <button type="button" id="sign-out" class="link" hidden>Disconnect this device</button></p>
+</header>
+<p id="message" role="status" hidden></p>
+
+<main>
+  <section id="connect" hidden>
+    <h2>Connect this device</h2>
+    <p>You do this once on each phone or computer. It gives this page permission to change your art page, and nothing else.</p>
+    <ol>
+      <li><a id="key-link" target="_blank" rel="noopener">Open the key page on GitHub</a>. Sign in if it asks.</li>
+      <li>Under “Repository access”, choose “Only select repositories” and pick <strong>ecems_artpage</strong>.</li>
+      <li>Press “Generate token”, then copy the key it shows. It starts with <code>github_pat_</code>.</li>
+      <li>Paste the key here.</li>
+    </ol>
+    <form id="connect-form">
+      <label>Key <input id="key" type="password" autocomplete="off" required></label>
+      <button class="primary">Connect</button>
+    </form>
+    <p class="hint">The key stays in this browser. Treat it like a password: don’t send it to anyone, and don’t connect a shared computer. It lasts one year, then you make a new one.</p>
+  </section>
+
+  <section id="list" hidden>
+    <div class="row"><button type="button" class="primary" id="add">Add a painting</button> <button type="button" id="add-video">Add a video</button></div>
+    <h2>Videos</h2>
+    <ul id="videos" class="videos"></ul>
+    <h2>Paintings</h2>
+    <p class="hint">Select a painting to change it. They are in the same order as on the page.</p>
+    <ul id="paintings" class="paintings"></ul>
+  </section>
+
+  <form id="editor" hidden novalidate>
+    <button type="button" class="link" data-back>Back to all paintings</button>
+    <h2 id="editor-title"></h2>
+    <div class="photo">
+      <img id="current-photo" alt="" hidden>
+      <div id="crop" class="crop" hidden>
+        <canvas id="crop-canvas"></canvas>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="crop-shape"/></svg>
+        <button type="button" aria-label="Top left corner"></button><button type="button" aria-label="Top right corner"></button><button type="button" aria-label="Bottom right corner"></button><button type="button" aria-label="Bottom left corner"></button>
+      </div>
+      <p id="crop-help" class="hint" hidden>Drag the four dots to the corners of the painting. The page cuts away the rest and straightens it.</p>
+      <label class="file">Photo <input type="file" id="photo" accept="image/*"></label>
+    </div>
+    <div class="fields">
+      <label>Title <input name="title"><span class="hint">Leave empty if it has none.</span></label>
+      <label>Group <select name="category">
+        <option>Figures &amp; Portraits</option><option>Everyday Impressions</option><option>Landscapes &amp; Nature</option><option>Animals &amp; Studies</option></select></label>
+      <div class="pair">
+        <label>Year <input name="year" inputmode="numeric"></label>
+        <label>Price <input name="price" inputmode="decimal" placeholder="$250"></label>
+      </div>
+      <label>Material <input name="medium" placeholder="Acrylic on canvas" list="media"></label>
+      <datalist id="media"><option>Acrylic on canvas</option><option>Oil on canvas</option><option>Acrylic and oil on canvas</option><option>Watercolor on paper</option></datalist>
+      <label>Size, width × height <input name="dimensions" placeholder="16 × 20 in"></label>
+      <label>Status <select name="status"><option value="On inquiry">Available</option><option>Sold</option><option>No longer available</option><option>Not for sale</option></select></label>
+      <label>Etsy link <input name="etsy_url" type="url" placeholder="https://www.etsy.com/listing/…"></label>
+      <label>Credit <input name="credit" placeholder="After Caravaggio"><span class="hint">Only for a painting based on another artist’s work.</span></label>
+      <label>What the picture shows <input name="alt" placeholder="A black cat walking across a wooden floor"><span class="hint">Read aloud to visitors who can’t see it.</span></label>
+      <label>Place on the page <select name="place"><option value="">Keep its place</option><option value="first">First</option><option value="last">Last</option></select></label>
+    </div>
+    <div class="row"><button class="primary" data-save>Save to my page</button> <button type="button" data-back>Cancel</button></div>
+    <div id="remove-box" class="remove"><button type="button" class="link danger" id="remove">Remove this painting from the page</button>
+      <p id="remove-confirm" hidden>Remove it? <button type="button" class="danger" id="remove-yes">Yes, remove</button> <button type="button" id="remove-no">Keep it</button></p></div>
+  </form>
+
+  <form id="video-editor" hidden novalidate>
+    <button type="button" class="link" data-back>Back to all paintings</button>
+    <h2>Add a video</h2>
+    <label>YouTube or Vimeo link <input name="url" type="url" placeholder="https://youtu.be/…"><span class="hint">Best for videos from a phone, or longer than about a minute.</span></label>
+    <label>Or a video file <input type="file" name="file" accept="video/mp4,.mp4"><span class="hint">MP4, up to 40 MB.</span></label>
+    <label>Title <input name="title" required></label>
+    <label>A sentence about it <input name="text"></label>
+    <div class="row"><button class="primary" data-save>Save to my page</button> <button type="button" data-back>Cancel</button></div>
+  </form>
+</main>
+<noscript><p>Please turn on JavaScript to edit the page.</p></noscript>
+</body>
+</html>

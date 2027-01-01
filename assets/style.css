@@ -54,6 +54,12 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .work-caption { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; min-height: 1.4em; }
 .work:hover .work-caption { text-decoration: underline; text-underline-offset: .25em; }
 
+/* Videos, shown only when there are some */
+.videos { padding: var(--space) var(--pad) 0; }
+.video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 36px 28px; margin-top: 32px; }
+.video-list figure { max-width: 1000px; }
+.video-list iframe, .video-list video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+
 /* Exhibition teaser */
 .room-teaser { margin-top: var(--space); background: var(--wall); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 7vw, 120px); padding: clamp(48px, 6vw, 96px) var(--pad); }
 .teaser-art { justify-self: end; }

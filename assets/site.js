@@ -11,7 +11,7 @@ const label = a => {
   const t = title(a), c = a.credit || '';
   return t && c ? t + ', ' + c[0].toLowerCase() + c.slice(1) : t || c;
 };
-const unavailable = a => /^(sold|no longer available)$/i.test(a.status || '');
+const unavailable = a => /^(sold|no longer available|not for sale)$/i.test(a.status || '');
 const details = a => [a.year, a.medium, a.dimensions].filter(Boolean).join(', ');
 
 function card(a, className) {
@@ -112,7 +112,41 @@ if (wall) {
 
 $('year').textContent = new Date().getFullYear();
 
-fetch('data/artworks.json')
+// Videos come from data/videos.json. The section stays hidden while the list is empty.
+function videoCard(v) {
+  const box = document.createElement('figure');
+  let player;
+  if (v.file) {
+    player = document.createElement('video');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.src = v.file;
+  } else {
+    player = document.createElement('iframe');
+    player.src = v.youtube ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube) : 'https://player.vimeo.com/video/' + encodeURIComponent(v.vimeo);
+    player.loading = 'lazy';
+    player.allow = 'fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+  }
+  player.title = v.title;
+  const caption = document.createElement('figcaption');
+  caption.textContent = [v.title, v.text].filter(Boolean).join('. ');
+  box.append(player, caption);
+  return box;
+}
+if ($('videos')) {
+  fetch('data/videos.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      $('video-list').replaceChildren(...list.map(videoCard));
+      $('videos').hidden = !list.length;
+    })
+    .catch(console.error);
+}
+
+fetch('data/artworks.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw Error('artworks.json: ' + r.status); return r.json(); })
   .then(all => {
     works = all.filter(a => !a.detail_of);
