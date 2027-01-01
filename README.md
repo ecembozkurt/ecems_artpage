@@ -8,7 +8,7 @@ The homepage introduction and artist bio have been updated. Inquiry links now us
 
 ## Add or edit a painting
 
-Edit data/artworks.json. Only `id`, `title`, `category` and `image` are needed for a new entry. `year`, `medium`, `dimensions` and `etsy_url` appear on the site as soon as they are filled in. Use `credit` for a painting based on another artist's work, for example `After Caravaggio`. Set `status` to `Sold` or `No longer available` to show that under a painting and hide its inquiry button. While a title is `Title to confirm`, the site shows the painting without a title.
+Edit data/artworks.json. Only `id`, `title`, `category` and `image` are needed for a new entry. `year`, `medium`, `dimensions`, `price` and `etsy_url` appear on the site as soon as they are filled in. Use `credit` for a painting based on another artist's work, for example `After Caravaggio`. Set `status` to `Sold` or `No longer available` to show that under a painting and hide its inquiry button. While a title is `Title to confirm`, the site shows the painting without a title.
 
 `image` is the large view and `thumb` the smaller gallery copy. Both are cropped and straightened so that only the painting shows; colors are not changed. The photo they came from is kept and named in `original_image`. An entry with `detail_of` is a close-up of another painting and is left out of the gallery.
 

@@ -49,7 +49,7 @@ function show(i) {
   img.alt = a.alt || name || 'Painting by Ecem Bozkurt';
   const strong = document.createElement('strong'), span = document.createElement('span');
   strong.textContent = label(a) || a.category;
-  const status = !a.status || a.status === 'On inquiry' ? 'Price and availability on request' : a.status;
+  const status = unavailable(a) ? a.status : a.price || 'Price and availability on request';
   span.textContent = [details(a), status].filter(Boolean).join('. ');
   $('viewer-caption').replaceChildren(strong, span);
   const link = $('viewer-link');
