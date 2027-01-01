@@ -22,6 +22,10 @@ Edit data/artworks.json. Only `id`, `title`, `category` and `image` are needed f
 
 Run `python3 -m http.server 8000` from this folder, then open http://localhost:8000. Opening the HTML directly as a file may prevent the artwork inventory from loading.
 
+## Change the design
+
+After editing a file in assets/, change its `?v=` number in index.html, room-one.html and manage.html, so that browsers load the new file instead of a saved copy. Paintings and videos don't need this.
+
 ## Publish
 
 Upload the contents of this folder to the existing independent gallery repository, preserving its root structure. This archive does not change the live Wix site. Keep existing hosting and DNS until the revised copy is reviewed.
