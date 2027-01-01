@@ -160,6 +160,25 @@
     "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
   },
   {
+    "id": "img-3547",
+    "title": "Title to confirm",
+    "category": "Figures & Portraits",
+    "image": "assets/img/works/img-3547.webp",
+    "thumb": "assets/img/thumbs/img-3547.webp",
+    "original_image": "assets/img/img-3547.webp",
+    "width": 1361,
+    "height": 1800,
+    "alt": "Woman with long hair seen from behind, standing in dark rippling water",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "status": "No longer available",
+    "etsy_url": "",
+    "original_filename": "IMG_3547.JPG",
+    "title_source": "Photo from the gallery on ecemartworks.com; title not given there.",
+    "title_status": "unverified"
+  },
+  {
     "id": "dsc-0220-edited",
     "title": "Cuba",
     "category": "Figures & Portraits",
@@ -190,7 +209,7 @@
     "height": 1674,
     "alt": "Wooden staircase curving up beside a bright open doorway",
     "year": "",
-    "medium": "",
+    "medium": "Acrylic on canvas",
     "dimensions": "",
     "status": "On inquiry",
     "etsy_url": "",
@@ -198,7 +217,8 @@
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
     "title_status": "unverified",
     "credit": "Reproduction",
-    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed."
+    "credit_source": "Artist, 2027-01-01. Name of the original artist to be confirmed.",
+    "details_source": "ecemartworks.com/product-page/acrylic-painting-2"
   },
   {
     "id": "dsc-0132",
@@ -230,13 +250,14 @@
     "height": 1115,
     "alt": "Still life with a white globe, fruit, a glass bottle and a lemon on draped cloth",
     "year": "",
-    "medium": "",
+    "medium": "Acrylic",
     "dimensions": "",
     "status": "On inquiry",
     "etsy_url": "",
     "original_filename": "DSC_0192.JPG",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
-    "title_status": "unverified"
+    "title_status": "unverified",
+    "details_source": "ecemartworks.com/product-page/acrylic-painting-1"
   },
   {
     "id": "dsc-0136-1",
@@ -467,6 +488,24 @@
     "title_status": "unverified"
   },
   {
+    "id": "dsc-0168-sunset",
+    "title": "Title to confirm",
+    "category": "Landscapes & Nature",
+    "image": "assets/img/works/dsc-0168-sunset.webp",
+    "thumb": "assets/img/thumbs/dsc-0168-sunset.webp",
+    "width": 546,
+    "height": 537,
+    "alt": "Silhouetted figures on a wet blue shore under an orange sky",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "status": "No longer available",
+    "etsy_url": "",
+    "original_filename": "DSC_0168.jpg (detail)",
+    "title_source": "Photo from the gallery on ecemartworks.com; title not given there.",
+    "title_status": "unverified"
+  },
+  {
     "id": "cow001",
     "title": "Title to confirm",
     "category": "Animals & Studies",
@@ -597,6 +636,25 @@
     "etsy_url": "",
     "original_filename": "littlebottle001.png",
     "title_source": "Original title not supplied or verified; previously assigned descriptive title removed.",
+    "title_status": "unverified"
+  },
+  {
+    "id": "dsc-0446",
+    "title": "Title to confirm",
+    "category": "Animals & Studies",
+    "image": "assets/img/works/dsc-0446.webp",
+    "thumb": "assets/img/thumbs/dsc-0446.webp",
+    "original_image": "assets/img/dsc-0446.webp",
+    "width": 1800,
+    "height": 1454,
+    "alt": "Two white furry paws with pink pads, seen from below, against dark teal",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "status": "No longer available",
+    "etsy_url": "",
+    "original_filename": "DSC_0446.jpg",
+    "title_source": "Photo from the gallery on ecemartworks.com; title not given there.",
     "title_status": "unverified"
   }
 ]
